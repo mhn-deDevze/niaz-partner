@@ -1288,25 +1288,162 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   ADVANCED IMAGE ANIMATIONS & EFFECTS (Scroll Reveal, Shimmer, Hover Zoom)
+   ADVANCED MULTI-TYPE ANIMATIONS SUITE (Images & Typography)
    ========================================================================== */
 
-/* 1. Scroll Entrance Animations for Media & Images */
+/* --- 1. Base Reveal Utility --- */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(30px) scale(0.97);
+  will-change: opacity, transform, filter;
+}
+
+/* --- 2. Image Animation Types --- */
+
+/* Type A: Fade Up with Micro-Scale */
+.anim-fade-up {
+  opacity: 0;
+  transform: translateY(35px) scale(0.96);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.5s ease;
-  will-change: opacity, transform;
 }
-
-.reveal-on-scroll.revealed {
+.anim-fade-up.revealed {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
-/* 2. Feature & Contact Media Box Animations */
+/* Type B: Slide & Fade from Right (RTL Inflow) */
+.anim-fade-right {
+  opacity: 0;
+  transform: translateX(40px) scale(0.97);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s ease;
+}
+.anim-fade-right.revealed {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Type C: Slide & Fade from Left */
+.anim-fade-left {
+  opacity: 0;
+  transform: translateX(-40px) scale(0.97);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s ease;
+}
+.anim-fade-left.revealed {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Type D: 3D Perspective Tilt & Zoom */
+.anim-zoom-3d {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(12deg) scale(0.92);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s ease,
+              border-color 0.4s ease;
+}
+.anim-zoom-3d.revealed {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) scale(1);
+}
+
+/* Type E: Golden Halo Pulse Glow (Logos & Badges) */
+@keyframes goldHaloPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(177, 128, 53, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px 8px rgba(177, 128, 53, 0.3);
+  }
+}
+
+.anim-halo-pulse {
+  animation: goldHaloPulse 4.5s infinite ease-in-out;
+}
+
+/* --- 3. Text Animation Types --- */
+
+/* Text Type 1: Title Focus & Unfurl (Blur to Crisp Heading) */
+.anim-text-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(6px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+.anim-text-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Text Type 2: Paragraph & Subtitle Smooth Slide Up */
+.anim-text-fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.anim-text-fade-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Text Type 3: Dynamic Expanding Section Divider */
+.anim-divider-expand .elementor-divider-separator {
+  width: 0% !important;
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+.anim-divider-expand.revealed .elementor-divider-separator {
+  width: 25% !important;
+}
+
+/* Text Type 4: Metallic Gold Text Shimmer */
+@keyframes goldTextShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.anim-gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #B18035 0%,
+    #FFE5A3 25%,
+    #B18035 50%,
+    #D4AF37 75%,
+    #B18035 100%
+  );
+  background-size: 200% auto;
+  color: transparent !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: goldTextShimmer 6s linear infinite;
+  display: inline-block;
+}
+
+/* Text Type 5: Soft Micro-Bounce on Icons */
+@keyframes iconBounceSoft {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.1); }
+}
+
+.footer-icon-item:hover i,
+.mobile-menu-items li a:hover i,
+.elementor-button:hover i {
+  animation: iconBounceSoft 0.75s ease infinite;
+}
+
+/* --- 4. Interactive Micro-Interactions & Hover Animations --- */
+
+/* Feature & Contact Media Box Hover */
 .feature-media-box,
 .contact-media-box {
   position: relative;
@@ -1317,26 +1454,30 @@ button, input, textarea, select {
   will-change: transform, box-shadow;
 }
 
-.feature-media-box:hover,
-.contact-media-box:hover {
-  transform: translateY(-6px) scale(1.015);
-  box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.42);
+.feature-media-box:hover {
+  transform: translateY(-8px) scale(1.02) perspective(1000px) rotateX(1.5deg);
+  box-shadow: 0px 18px 36px 0px rgba(0, 0, 0, 0.45);
 }
 
-/* Shimmer Light Reflection on Image Hover */
+.contact-media-box:hover {
+  transform: translateY(-8px) scale(1.02) perspective(1000px) rotateX(1.5deg);
+  box-shadow: 0px 18px 36px 0px rgba(0, 0, 0, 0.45);
+}
+
+/* Shimmer Light Beam Sweep on Hover */
 .feature-media-box::before,
 .contact-media-box::before,
 .gallery-item::before {
   content: '';
   position: absolute;
   top: 0;
-  left: -120%;
+  left: -130%;
   width: 60%;
   height: 100%;
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.32) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   transform: skewX(-25deg);
@@ -1351,7 +1492,7 @@ button, input, textarea, select {
   left: 160%;
 }
 
-/* 3. Dark Card Items & Images */
+/* Dark Card Items & Images */
 .dark-card-item {
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
               box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -1360,8 +1501,8 @@ button, input, textarea, select {
 }
 
 .dark-card-item:hover {
-  transform: translateY(-8px);
-  box-shadow: 0px 14px 28px 0px rgba(0, 0, 0, 0.48);
+  transform: translateY(-9px) scale(1.015);
+  box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.52);
   border-color: #AD8F5F;
 }
 
@@ -1371,11 +1512,11 @@ button, input, textarea, select {
 }
 
 .dark-card-item:hover .dark-card-img {
-  transform: scale(1.06);
-  filter: brightness(1.06);
+  transform: scale(1.07);
+  filter: brightness(1.08) contrast(1.02);
 }
 
-/* 4. Gallery 15-Grid Items & Zoom */
+/* Gallery 15-Grid Items & Zoom */
 .gallery-item {
   position: relative;
   overflow: hidden;
@@ -1386,8 +1527,8 @@ button, input, textarea, select {
 }
 
 .gallery-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
   border-color: #AD8F5F;
 }
 
@@ -1408,10 +1549,10 @@ button, input, textarea, select {
 }
 
 .gallery-item:hover .gallery-item-hover-icon i {
-  transform: scale(1.15) rotate(0deg);
+  transform: scale(1.18) rotate(0deg);
 }
 
-/* 5. Blog Post Cards & Images */
+/* Blog Post Cards & Images */
 .blog-post-card {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
               box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -1434,7 +1575,7 @@ button, input, textarea, select {
   transform: scale(1.06);
 }
 
-/* 6. Article Featured & Content Images */
+/* Article Featured & Content Images */
 .article-featured-img,
 .content-media-box img {
   transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -1448,18 +1589,14 @@ button, input, textarea, select {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
 }
 
-/* 7. Logos Micro-interactions & Floating Animations */
+/* Logos Ambient Animations */
 @keyframes ambientEmblemFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .footer-logo-img {
-  animation: ambientEmblemFloat 5s ease-in-out infinite;
+  animation: ambientEmblemFloat 5s ease-in-out infinite, goldHaloPulse 6s ease-in-out infinite;
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
               box-shadow 0.4s ease;
 }

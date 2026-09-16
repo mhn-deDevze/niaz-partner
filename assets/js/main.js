@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroSlider();
   initGalleryLightbox();
   initContactForm();
-  initImageAnimations();
+  initPageAnimations();
 });
 
 /* Mobile Drawer Navigation */
@@ -219,16 +219,10 @@ function initContactForm() {
   });
 }
 
-/* Image Scroll Reveal & Interactive Animations */
-function initImageAnimations() {
-  const imageElements = document.querySelectorAll(
-    '.feature-media-box, .contact-media-box, .dark-card-item, .gallery-item, .blog-post-card, .article-featured-img, .footer-logo-box, .brand-logo-img, .video-box'
-  );
-
-  if (!imageElements.length) return;
-
+/* Comprehensive Multi-Type Page Animations (Text & Images) */
+function initPageAnimations() {
   if (!('IntersectionObserver' in window)) {
-    imageElements.forEach(el => el.classList.add('revealed'));
+    document.querySelectorAll('.reveal-on-scroll, h2, p, img').forEach(el => el.classList.add('revealed'));
     return;
   }
 
@@ -240,18 +234,68 @@ function initImageAnimations() {
       }
     });
   }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -30px 0px'
+    threshold: 0.12,
+    rootMargin: '0px 0px -35px 0px'
   });
 
-  imageElements.forEach((el, index) => {
-    el.classList.add('reveal-on-scroll');
-    // Stagger delay for grid items
-    if (el.classList.contains('gallery-item') || el.classList.contains('dark-card-item')) {
-      const delay = ((index % 3) * 0.12).toFixed(2);
-      el.style.transitionDelay = `${delay}s`;
-    }
-    observer.observe(el);
+  // 1. Headings & Titles (Blur-to-Crisp Focus Reveal)
+  const headings = document.querySelectorAll(
+    '.feature-text-box h2, .dark-card-title, .blog-post-title, .article-title, .footer-col-title, .subpage-header-title, .contact-form-wrapper h2'
+  );
+  headings.forEach(h => {
+    h.classList.add('reveal-on-scroll', 'anim-text-reveal');
+    observer.observe(h);
+  });
+
+  // 2. Section Dividers (Dynamic Expanding Gold Line)
+  const dividers = document.querySelectorAll('.elementor-divider');
+  dividers.forEach(d => {
+    d.classList.add('reveal-on-scroll', 'anim-divider-expand');
+    observer.observe(d);
+  });
+
+  // 3. Paragraphs & Text Editor Descriptions (Smooth Slide Up)
+  const paragraphs = document.querySelectorAll(
+    '.feature-text-box p, .dark-card-desc, .blog-post-excerpt, .article-content p, .contact-form-wrapper p'
+  );
+  paragraphs.forEach(p => {
+    p.classList.add('reveal-on-scroll', 'anim-text-fade-up');
+    observer.observe(p);
+  });
+
+  // 4. Feature Rows (Alternating Slide In from Left / Right)
+  const regularRows = document.querySelectorAll('.section-feature-row:not(.row-reverse) .feature-media-box');
+  regularRows.forEach(box => {
+    box.classList.add('reveal-on-scroll', 'anim-fade-left');
+    observer.observe(box);
+  });
+
+  const reverseRows = document.querySelectorAll('.section-feature-row.row-reverse .feature-media-box, .contact-media-box');
+  reverseRows.forEach(box => {
+    box.classList.add('reveal-on-scroll', 'anim-fade-right');
+    observer.observe(box);
+  });
+
+  // 5. 3D Perspective Grid Cards & Gallery Items (Staggered Zoom & Tilt)
+  const gridCards = document.querySelectorAll('.gallery-item, .dark-card-item, .blog-post-card, .video-box');
+  gridCards.forEach((card, index) => {
+    card.classList.add('reveal-on-scroll', 'anim-zoom-3d');
+    const delay = ((index % 3) * 0.12).toFixed(2);
+    card.style.transitionDelay = `${delay}s`;
+    observer.observe(card);
+  });
+
+  // 6. Article & Details Images
+  const singleImages = document.querySelectorAll('.article-featured-img, .content-media-box img');
+  singleImages.forEach(img => {
+    img.classList.add('reveal-on-scroll', 'anim-fade-up');
+    observer.observe(img);
+  });
+
+  // 7. Brand Logos Ambient Halo
+  const logos = document.querySelectorAll('.footer-logo-img, .brand-logo-img');
+  logos.forEach(logo => {
+    logo.classList.add('anim-halo-pulse');
   });
 }
 
