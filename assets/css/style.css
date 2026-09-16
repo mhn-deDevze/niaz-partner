@@ -1258,6 +1258,18 @@ button, input, textarea, select {
   object-fit: contain;
   border-radius: 8px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: modalZoomIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalZoomIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .lightbox-close-icon {
@@ -1267,6 +1279,205 @@ button, input, textarea, select {
   font-size: 2.4rem;
   color: #FFFFFF;
   cursor: pointer;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.lightbox-close-icon:hover {
+  transform: scale(1.2) rotate(90deg);
+  color: #B18035;
+}
+
+/* ==========================================================================
+   ADVANCED IMAGE ANIMATIONS & EFFECTS (Scroll Reveal, Shimmer, Hover Zoom)
+   ========================================================================== */
+
+/* 1. Scroll Entrance Animations for Media & Images */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px) scale(0.97);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s ease;
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 2. Feature & Contact Media Box Animations */
+.feature-media-box,
+.contact-media-box {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+.feature-media-box:hover,
+.contact-media-box:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.42);
+}
+
+/* Shimmer Light Reflection on Image Hover */
+.feature-media-box::before,
+.contact-media-box::before,
+.gallery-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  z-index: 4;
+  pointer-events: none;
+  transition: left 0.85s ease;
+}
+
+.feature-media-box:hover::before,
+.contact-media-box:hover::before,
+.gallery-item:hover::before {
+  left: 160%;
+}
+
+/* 3. Dark Card Items & Images */
+.dark-card-item {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+.dark-card-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 14px 28px 0px rgba(0, 0, 0, 0.48);
+  border-color: #AD8F5F;
+}
+
+.dark-card-img {
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+              filter 0.45s ease;
+}
+
+.dark-card-item:hover .dark-card-img {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+}
+
+/* 4. Gallery 15-Grid Items & Zoom */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  border-color: #AD8F5F;
+}
+
+.gallery-item img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+              filter 0.5s ease;
+  will-change: transform;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.12);
+  filter: brightness(1.08) contrast(1.02);
+}
+
+.gallery-item-hover-icon i {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(0.8) rotate(-15deg);
+}
+
+.gallery-item:hover .gallery-item-hover-icon i {
+  transform: scale(1.15) rotate(0deg);
+}
+
+/* 5. Blog Post Cards & Images */
+.blog-post-card {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.35s ease;
+  will-change: transform, box-shadow;
+}
+
+.blog-post-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+  border-color: #AD8F5F;
+}
+
+.blog-post-card img {
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+              filter 0.45s ease;
+}
+
+.blog-post-card:hover img {
+  transform: scale(1.06);
+}
+
+/* 6. Article Featured & Content Images */
+.article-featured-img,
+.content-media-box img {
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.5s ease,
+              filter 0.4s ease;
+}
+
+.article-featured-img:hover,
+.content-media-box img:hover {
+  transform: scale(1.025);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+/* 7. Logos Micro-interactions & Floating Animations */
+@keyframes ambientEmblemFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.footer-logo-img {
+  animation: ambientEmblemFloat 5s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.4s ease;
+}
+
+.footer-logo-box:hover .footer-logo-img {
+  animation-play-state: paused;
+  transform: scale(1.08) rotate(1.5deg);
+  box-shadow: 0 6px 20px rgba(177, 128, 53, 0.45);
+}
+
+.brand-logo-img {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.35s ease;
+}
+
+.brand-logo-img:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 4px 12px rgba(177, 128, 53, 0.35));
 }
 
 /* ==========================================================================

@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroSlider();
   initGalleryLightbox();
   initContactForm();
+  initImageAnimations();
 });
 
 /* Mobile Drawer Navigation */
@@ -217,3 +218,41 @@ function initContactForm() {
     });
   });
 }
+
+/* Image Scroll Reveal & Interactive Animations */
+function initImageAnimations() {
+  const imageElements = document.querySelectorAll(
+    '.feature-media-box, .contact-media-box, .dark-card-item, .gallery-item, .blog-post-card, .article-featured-img, .footer-logo-box, .brand-logo-img, .video-box'
+  );
+
+  if (!imageElements.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    imageElements.forEach(el => el.classList.add('revealed'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -30px 0px'
+  });
+
+  imageElements.forEach((el, index) => {
+    el.classList.add('reveal-on-scroll');
+    // Stagger delay for grid items
+    if (el.classList.contains('gallery-item') || el.classList.contains('dark-card-item')) {
+      const delay = ((index % 3) * 0.12).toFixed(2);
+      el.style.transitionDelay = `${delay}s`;
+    }
+    observer.observe(el);
+  });
+}
+
+
