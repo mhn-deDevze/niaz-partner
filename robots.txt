@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://curtainsmajalis.shop/sitemap.xml
+Sitemap: https://curtainssofa.com/sitemap.xml

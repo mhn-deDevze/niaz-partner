@@ -1,6 +1,6 @@
 /**
  * أفكار القريه لستائر والمجالس - Complete Interactive & Mobile Scripts
- * Exact replication of https://curtainsmajalis.shop/
+ * Exact replication of https://curtainssofa.com/
  * Phone: 0551084684 | WhatsApp: https://wa.me/966551084684
  */
 
