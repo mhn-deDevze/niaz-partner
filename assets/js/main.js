@@ -196,25 +196,27 @@ function initGalleryLightbox() {
   });
 }
 
-/* Contact Form Handler */
+/* Contact Form Handler: sends the request to the business WhatsApp (966551084684) */
 function initContactForm() {
   const forms = document.querySelectorAll('form');
   forms.forEach(form => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const val = (id) => { const el = form.querySelector('#' + id); return el ? el.value.trim() : ''; };
+      const lines = [
+        'طلب جديد من الموقع – أفكار القريه لستائر والمجالس',
+        'الاسم: ' + val('clientName'),
+        'رقم الجوال: ' + val('clientPhone'),
+        'الخدمة: ' + val('clientService'),
+        'التفاصيل: ' + val('clientMsg')
+      ];
+      const url = 'https://wa.me/966551084684?text=' + encodeURIComponent(lines.join('\n'));
       const btn = form.querySelector('button[type="submit"]');
       const originalText = btn ? btn.innerHTML : '';
-      if (btn) {
-        btn.innerHTML = '<i class="fas fa-check-circle"></i> تم استلام طلبك بنجاح! سنتواصل معك قريباً.';
-        btn.style.backgroundColor = '#0DD929';
-      }
-      form.reset();
-      setTimeout(() => {
-        if (btn) {
-          btn.innerHTML = originalText;
-          btn.style.backgroundColor = '';
-        }
-      }, 4000);
+      if (btn) btn.innerHTML = '<i class="fab fa-whatsapp"></i> جاري فتح واتساب لإرسال طلبك...';
+      const win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
+      setTimeout(() => { if (btn) btn.innerHTML = originalText; }, 4000);
     });
   });
 }
