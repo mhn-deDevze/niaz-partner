@@ -1,7 +1,7 @@
 /**
- * ستائر ومجالس عبدالرحمن - Complete Interactive & Mobile Scripts
- * Exact replication of https://curtainsriyadh.com/
- * Phone: 0540793568 | WhatsApp: https://wa.me/966540793568
+ * أفكار القريه لستائر والمجالس - Complete Interactive & Mobile Scripts
+ * Exact replication of https://curtainsmajalis.shop/
+ * Phone: 0551084684 | WhatsApp: https://wa.me/966551084684
  */
 
 document.addEventListener('DOMContentLoaded', () => {
