@@ -1302,8 +1302,8 @@ button, input, textarea, select {
 .anim-fade-up {
   opacity: 0;
   transform: translateY(35px) scale(0.96);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.5s ease;
 }
 .anim-fade-up.revealed {
@@ -1315,8 +1315,8 @@ button, input, textarea, select {
 .anim-fade-right {
   opacity: 0;
   transform: translateX(40px) scale(0.97);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.5s ease;
 }
 .anim-fade-right.revealed {
@@ -1328,8 +1328,8 @@ button, input, textarea, select {
 .anim-fade-left {
   opacity: 0;
   transform: translateX(-40px) scale(0.97);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.5s ease;
 }
 .anim-fade-left.revealed {
@@ -1341,8 +1341,8 @@ button, input, textarea, select {
 .anim-zoom-3d {
   opacity: 0;
   transform: perspective(1000px) rotateX(12deg) scale(0.92);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.5s ease,
               border-color 0.4s ease;
 }

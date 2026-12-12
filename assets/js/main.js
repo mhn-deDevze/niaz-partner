@@ -5,12 +5,29 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initLazyBackgrounds();
   initMobileNav();
   initHeroSlider();
   initGalleryLightbox();
   initContactForm();
   initPageAnimations();
 });
+
+/* Lazy background images: load each one shortly before it scrolls into view */
+function initLazyBackgrounds() {
+  const items = document.querySelectorAll('[data-bg]');
+  const load = (el) => { el.style.backgroundImage = "url('" + el.dataset.bg + "')"; el.removeAttribute('data-bg'); };
+  const hero = [], rest = [];
+  items.forEach(el => (el.classList.contains('hero-slide-bg') ? hero : rest).push(el));
+  // Other hero slides load after the page has finished loading
+  if (document.readyState === 'complete') hero.forEach(load);
+  else window.addEventListener('load', () => hero.forEach(load));
+  if (!('IntersectionObserver' in window)) { rest.forEach(load); return; }
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if (e.isIntersecting) { load(e.target); obs.unobserve(e.target); } });
+  }, { rootMargin: '400px 0px' });
+  rest.forEach(el => io.observe(el));
+}
 
 /* Mobile Drawer Navigation */
 function initMobileNav() {
@@ -182,7 +199,7 @@ function initGalleryLightbox() {
   galleryItems.forEach(item => {
     item.addEventListener('click', () => {
       const img = item.querySelector('img');
-      if (img) openModal(img.getAttribute('src'));
+      if (img) openModal(img.dataset.full || img.getAttribute('src'));
     });
   });
 
@@ -236,8 +253,8 @@ function initPageAnimations() {
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -35px 0px'
+    threshold: 0.05,
+    rootMargin: '0px 0px 120px 0px'
   });
 
   // 1. Headings & Titles (Blur-to-Crisp Focus Reveal)
@@ -282,7 +299,7 @@ function initPageAnimations() {
   const gridCards = document.querySelectorAll('.gallery-item, .dark-card-item, .blog-post-card, .video-box');
   gridCards.forEach((card, index) => {
     card.classList.add('reveal-on-scroll', 'anim-zoom-3d');
-    const delay = ((index % 3) * 0.12).toFixed(2);
+    const delay = ((index % 3) * 0.05).toFixed(2);
     card.style.transitionDelay = `${delay}s`;
     observer.observe(card);
   });
