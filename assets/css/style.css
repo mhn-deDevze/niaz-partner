@@ -288,7 +288,9 @@ button, input, textarea, select {
 .mobile-drawer-menu {
   position: fixed;
   top: 0;
-  right: -340px;
+  right: 0;
+  transform: translateX(110%);
+  visibility: hidden;
   width: 320px;
   max-width: 85vw;
   height: 100vh;
@@ -299,11 +301,13 @@ button, input, textarea, select {
   flex-direction: column;
   box-shadow: -5px 0 25px rgba(0,0,0,0.25);
   overflow-y: auto;
-  transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.35s;
 }
 
 .mobile-drawer-menu.active {
-  right: 0;
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
 }
 
 .drawer-top {
@@ -1758,4 +1762,19 @@ button, input, textarea, select {
   .gallery-grid-15 { grid-template-columns: 1fr; }
   .gallery-item { height: 250px; border-radius: 20px; }
   .subfooter-inner { flex-direction: column; gap: 8px; text-align: center; font-size: 14.5px; }
+}
+
+
+/* ==========================================================================
+   MOBILE: no horizontal scrolling
+   ========================================================================== */
+html, body { max-width: 100%; overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+@media (max-width: 860px) {
+  /* Side-slide reveals start shifted off-screen on phones; slide up instead */
+  .anim-fade-left, .anim-fade-right { transform: translateY(30px) scale(0.98); }
+  .anim-fade-left.revealed, .anim-fade-right.revealed { transform: none; }
+  /* Long words, links and emails wrap instead of pushing the page wider */
+  .footer-col, .footer-icon-item, .feature-text-box, .dark-card-content, .blog-post-content, .article-content { overflow-wrap: anywhere; min-width: 0; }
 }
